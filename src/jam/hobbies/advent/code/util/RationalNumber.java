@@ -106,6 +106,9 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
 	}
 
 	public RationalNumber simplify() {
+		if(denominator == 1) {
+			return this;
+		}
 		long scale = gcd(numerator, denominator);
 		return new RationalNumber(this.numerator / scale, this.denominator / scale);
 	}

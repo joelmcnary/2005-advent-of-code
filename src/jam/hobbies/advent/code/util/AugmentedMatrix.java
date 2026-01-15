@@ -204,8 +204,8 @@ public class AugmentedMatrix {
 		}
 
 		public int getPivotColumnPosition() {
-			for(int index = 0; index < entries.size(); index++) {
-				if(entries.get(index).coefficient.isNotZero()) {
+			for (int index = 0; index < entries.size(); index++) {
+				if (entries.get(index).coefficient.isNotZero()) {
 					return index;
 				}
 			}
@@ -400,7 +400,7 @@ public class AugmentedMatrix {
 
 		int columnIndex = -1;
 		//First, form the Upper Right traingle
-		for (int rowIndex = 0; rowIndex < rowCount && columnIndex < columnCount-1; rowIndex++) {
+		for (int rowIndex = 0; rowIndex < rowCount && columnIndex < columnCount - 1; rowIndex++) {
 			columnIndex++;
 			Integer targetColumn = that.findNextPivotColumn(rowIndex, columnIndex);
 			if (targetColumn.intValue() != columnIndex) {
@@ -421,7 +421,7 @@ public class AugmentedMatrix {
 				if (toSwap < 0) {
 					//System.out.printf("...no row found. Moving to next pivot...");
 					++columnIndex;
-					if(columnIndex >= this.columnVariableNames.size()) {
+					if (columnIndex >= this.columnVariableNames.size()) {
 						//System.out.printf("No pivot found...");
 						value = null;
 					} else {
@@ -438,7 +438,7 @@ public class AugmentedMatrix {
 			}
 			if (value != null && value.coefficient.isNegative()) {
 				//System.out.printf("...scaling row by a factor of -1...");
-				that = that.scaleRow(rowIndex, RationalNumber.of(-1));				
+				that = that.scaleRow(rowIndex, RationalNumber.of(-1));
 				//System.out.printf("Scaled Row.  Matrix is now%n%s%n", that);
 				value = that.getEntry(rowIndex, columnIndex);
 			}
@@ -470,14 +470,14 @@ public class AugmentedMatrix {
 		}
 		//System.out.printf("Upper Right triangle formed:%n%s%n", that);
 		//Now, do the pivoting
-		for(int row = that.rows.size()-1; row >= 0; row--) {
+		for (int row = that.rows.size() - 1; row >= 0; row--) {
 			Row subtrahend = that.rows.get(row);
 			int pivotColumn = subtrahend.getPivotColumnPosition();
-			if(pivotColumn >= 0) {
-				for(int subRow = row-1; subRow >= 0; subRow--) {
+			if (pivotColumn >= 0) {
+				for (int subRow = row - 1; subRow >= 0; subRow--) {
 					Entry rowValue = that.getEntry(subRow, pivotColumn);
 					RationalNumber coefficientTest = rowValue.coefficient;
-					if(coefficientTest.isNotZero()) {
+					if (coefficientTest.isNotZero()) {
 						Row minuend = that.rows.get(subRow);
 						subtrahend = that.rows.get(row);
 						subtrahend = subtrahend.multiplyRowByScalar(coefficientTest);
@@ -493,41 +493,32 @@ public class AugmentedMatrix {
 	}
 
 	private Integer findNextPivotColumn(int startingRowIndex, int startingColumnIndex) {
-		Integer bestColumnIndex = null;
-		RationalNumber highestCoefficient = null;
-		int greatestZeroCount = -1;
-		
-//		Row highestSummedRemainingRow = null;
-//		for(int rowIndex = startingRowIndex; rowIndex < rows.size(); rowIndex++) {
-//			if(highestSummedRemainingRow == null || rows.get(rowIndex).getSum().greaterThan(highestSummedRemainingRow.getSum())) {
-//				highestSummedRemainingRow = rows.get(rowIndex);
+		return Integer.valueOf(startingColumnIndex);
+//		Integer bestColumnIndex = null;
+//		RationalNumber highestCoefficient = null;
+//		int greatestZeroCount = -1;
+//		
+//		for(int columnIndex = startingColumnIndex; columnIndex < this.columnVariableNames.size(); columnIndex++) {
+//			List<Entry> columnVector = this.getColumnVector(columnIndex);
+//			RationalNumber columnGreatestCoefficient = null;
+//			int columnZeroCount = 0;
+//			for(Entry e : columnVector) {
+//				if(e.coefficient.isZero()) {
+//					++columnZeroCount;
+//				} else if(columnGreatestCoefficient == null || e.coefficient.abs().greaterThan(columnGreatestCoefficient)) {
+//					columnGreatestCoefficient = e.coefficient.abs();
+//				}
+//			}
+//			if(bestColumnIndex == null || columnZeroCount > greatestZeroCount) {
+//				bestColumnIndex = Integer.valueOf(columnIndex);
+//				highestCoefficient = columnGreatestCoefficient;
+//				greatestZeroCount = columnZeroCount;
+//			} else if(greatestZeroCount == columnZeroCount && columnGreatestCoefficient.greaterThan(highestCoefficient)) {
+//				bestColumnIndex = Integer.valueOf(columnIndex);
+//				highestCoefficient = columnGreatestCoefficient;
 //			}
 //		}
-//		List<Integer> columnsToConsider = highestSummedRemainingRow.entries.stream().filter(e->e.getValue().isNotZero()).map(e->e.getVariable().getColumnIndex()).collect(Collectors.toList());		
-		
-		for(int columnIndex = startingColumnIndex; columnIndex < this.columnVariableNames.size(); columnIndex++) {
-//			if(columnsToConsider.contains(Integer.valueOf(columnIndex))) {
-			List<Entry> columnVector = this.getColumnVector(columnIndex);
-			RationalNumber columnGreatestCoefficient = null;
-			int columnZeroCount = 0;
-			for(Entry e : columnVector) {
-				if(e.coefficient.isZero()) {
-					++columnZeroCount;
-				} else if(columnGreatestCoefficient == null || e.coefficient.abs().greaterThan(columnGreatestCoefficient)) {
-					columnGreatestCoefficient = e.coefficient.abs();
-				}
-			}
-			if(bestColumnIndex == null || columnZeroCount > greatestZeroCount) {
-				bestColumnIndex = Integer.valueOf(columnIndex);
-				highestCoefficient = columnGreatestCoefficient;
-				greatestZeroCount = columnZeroCount;
-			} else if(greatestZeroCount == columnZeroCount && columnGreatestCoefficient.greaterThan(highestCoefficient)) {
-				bestColumnIndex = Integer.valueOf(columnIndex);
-				highestCoefficient = columnGreatestCoefficient;
-			}
-//			}
-		}
-		return bestColumnIndex == null?Integer.valueOf(startingColumnIndex):bestColumnIndex;
+//		return bestColumnIndex == null?Integer.valueOf(startingColumnIndex):bestColumnIndex;
 	}
 
 	public AugmentedMatrix toReducedRowEchelonForm() {
@@ -598,7 +589,6 @@ public class AugmentedMatrix {
 		return -1;
 	}
 
-	
 	private int findHighestSumCoefficientRatioEntryUnderRow(int rowIndex, int column) {
 		int bestRow = -1;
 		RationalNumber bestValue = null;
@@ -606,7 +596,7 @@ public class AugmentedMatrix {
 			Entry entry = this.getEntry(row, column);
 			if (entry.coefficient.notEquals(0)) {
 				RationalNumber test = this.rows.get(rowIndex).getSum().divideBy(entry.coefficient);
-				
+
 				if (bestValue == null || bestValue.lessThan(test)) {
 					bestRow = row;
 					bestValue = entry.coefficient;
@@ -616,7 +606,6 @@ public class AugmentedMatrix {
 		return bestRow;
 	}
 
-	
 	private int findHighestCoefficientEntryUnderRow(int rowIndex, int column) {
 		int bestRow = -1;
 		RationalNumber highestValue = null;
@@ -763,6 +752,7 @@ public class AugmentedMatrix {
 				}
 			}
 		}
+//		System.out.printf("Solved Matrix: %n%s%n", this);
 	}
 
 	public AugmentedMatrix transformToNonNegativeIntegralSolution() {

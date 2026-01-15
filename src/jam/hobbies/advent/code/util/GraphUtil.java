@@ -185,4 +185,33 @@ public class GraphUtil {
         return nodes;
     }
 
+	public static <E extends Edge<N>, N extends Node<? super N>> List<List<N>> findAllPaths(Graph<N, E> g, N start, N end) {
+		Set<N> lookedAt = new HashSet<>();
+		N canonicalStart = g.getNode(start);
+		N canonicalEnd = g.getNode(end);
+		return GraphUtil.findAllPaths(g, canonicalStart, canonicalEnd, lookedAt);
+	}
+	
+	public static <E extends Edge<N>, N extends Node<? super N>> List<List<N>> findAllPaths(Graph<N, E> g, N start, N end, Set<N> lookedAt) {
+		List<List<N>> retVal = new ArrayList<>();
+		if(start.equals(end)) {
+			retVal.add(List.of(end));
+		} else {
+			lookedAt.add(start);
+			Set<N> targets = g.getTargets(start);
+			targets.removeAll(lookedAt);
+			for(N target : targets) {
+				List<List<N>> paths = GraphUtil.findAllPaths(g, target, end, lookedAt);
+				for(List<N> path : paths) {
+					List<N> buildAPath = new ArrayList<>();
+					buildAPath.add(start);
+					buildAPath.addAll(path);
+					retVal.add(buildAPath);
+				}
+			}
+			lookedAt.remove(start);
+		}
+		return retVal;
+	}
+
 }

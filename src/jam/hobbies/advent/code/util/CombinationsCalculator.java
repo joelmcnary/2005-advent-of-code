@@ -7,8 +7,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import jam.hobbies.advent.code.Puzzle10MachineStarting.JoltageButton;
-
 public class CombinationsCalculator {
 
 	public static int factorial(int x) {
@@ -36,7 +34,8 @@ public class CombinationsCalculator {
 		return num;
 	}
 
-	public static <T> List<List<T>> choose(List<T> set, int num) {
+	
+	public static <T> List<List<T>> chooseWithPermuitations(List<T> set, int num) {
 		if (num == 0) {
 			return Collections.emptyList();
 		}
@@ -74,6 +73,30 @@ public class CombinationsCalculator {
 
 	}
 
+	
+	public static <T> List<List<T>> choose(List<T> set, int num) {
+		List<List<T>> retVal = new ArrayList<>();
+		int subsets = (int)Math.pow(2, set.size()) -1;
+		int strLen = Integer.toBinaryString(subsets).length();
+		for(int index = 0; index <= subsets; index++) {
+			String binString = Integer.toBinaryString(index);
+			while(binString.length() < strLen) {
+				binString = "0" + binString;
+			}
+			List<T> test = new ArrayList<>();
+			for(int c = 0; c < binString.length(); c++) {
+				if(binString.charAt(c) == '1') {
+					test.add(set.get(c));
+				}
+			}
+			if(test.size() == num) {
+				retVal.add(test);
+			}
+		}
+		return retVal;
+
+	}
+
 	public static <T> List<List<T>> permutations(List<T> set) {
 		if(set.isEmpty()) {
 			return Collections.emptyList();
@@ -96,4 +119,13 @@ public class CombinationsCalculator {
 		
 		return retVal;
 	}
+
+	public static <T> List<List<T>> allSubsets(List<T> set) {
+		List<List<T>> retVal = new ArrayList<>();
+		for(int index = 0; index <= set.size(); index++) {
+			retVal.addAll(choose(set, index));
+		}
+		return retVal;
+	}
+	
 }

@@ -7,14 +7,8 @@ import java.util.Set;
 
 public class Graph<N extends Node<? super N>, E extends Edge<N>> {
 	private Class<? super E> edgeClass = null;
-	private Map<N, Set<E>> sourceMap = new HashMap<N, Set<E>>(); // Node (source)
-																						// -> Set
-																						// (Node -
-																						// targets)
-	private Map<N, Set<E>> targetMap = new HashMap<N, Set<E>>(); // Node (target)
-																						// -> Set
-																						// (Node -
-																						// sources)
+	private Map<N, Set<E>> sourceMap = new HashMap<N, Set<E>>(); 
+	private Map<N, Set<E>> targetMap = new HashMap<N, Set<E>>();
 	private Set<E> edgeSet = new HashSet<E>();
 	private Set<N> nodeSet = new HashSet<N>();
 	private Set<N> sinkNodes = new HashSet<N>();
@@ -25,7 +19,17 @@ public class Graph<N extends Node<? super N>, E extends Edge<N>> {
 		super();
 		edgeClass = (Class<? super E>) DefaultEdge.class;
 	}
-
+	
+	public Graph(Graph<N, E> that) {
+		this.edgeClass = that.edgeClass;		
+		for(N node : that.nodeSet) {
+			this.addNode(node);
+		}
+		for(E edge : that.edgeSet) {
+			this.addEdge(edge.getSourceNode(), edge.getTargetNode(), edge.getWeight());
+		}
+	}
+	
 	public Graph(Class<? super E> anEdgeClass) {
 		super();
 		edgeClass = anEdgeClass;

@@ -26,26 +26,37 @@ public class Puzzle10MachineStarting {
 
 	public static final List<String> TEST_DATA = Arrays.asList(new String[] {
 
-				"[.##...#.] (3,5,7) (0,1,3,4,6) (0,7) (1,2,3,5,6,7) (0,1,3,4,6,7) (0,2) (1,5) (0,2,3,5,6) (4,6) {61,49,44,72,45,59,75,41}:119",
-//				"[...###] (1,3,4) (1,2) (4) (1,3,4,5) (0,1,2,5) (2,3,4) (0,1,2,3) (1,2,5) {31,60,59,57,54,26}:88",
+//				"[.#.#.###.#] (0,5) (0,1,3,4,6,7,8) (0,1,2,5,6,7,8) (0,1,2,6,7,9) (3,4,6,8) (2,3,4,5,6) (0,1,2,3,4,6,8,9) (3,5,7) (1,3,6) (0,1,5,7,8,9) (2,3,5,6,7,8,9) (1,4) (4,8,9) {61,79,46,93,91,61,86,56,71,37}:129",		
+//				"[#.#.#..#..] (0,1,2,5,6,7) (0,1,2,3,5,6,9) (0,3,4,7,8,9) (1,4,5,9) (1,5,8,9) (1,3,6,7,8,9) (0,1,2,3,4,6,7) (0,1,4,5,6,7,8) (3,4,5,7,8,9) (0,5,6,7,8) (2,6,7,9) (0,2,3,4,5,7,8,9) {29,35,24,25,37,48,28,41,24,35}",
+//				"[#..##.#..] (0,1,2,3,4,5,7) (0,5,8) (0,5,6,7,8) (2,5,6) (0,1,2,4,6,7,8) (2,4,5,8) (0,1,2,4,7,8) (3,7) (1,2,3,5,6) (1,2,3) (2,4,6,7,8) {212,208,239,25,211,60,222,213,223}",
+//				"[#.#..##...] (1,2,4,6,7) (1,3,4) (1,2,5,6,7,8,9) (2,3,8,9) (0,1,3,7,8,9) (0,2,4,6,7,8,9) (0,1,9) (0,1,2,3,4,5,6,7,9) (2,4,5,7,8) (0,7) (5,7) (3,7,9) {48,64,66,40,47,47,51,92,42,82}",
+//				"[#..####] (1,3,4,6) (0,1,2,4,5) (0,2,3,4,5) (1,2) (1,2,4,6) (0,2,4,5,6) (0,1,2,3,4,5) (0,1,2,3,4) (0,1,3,4,5,6) {212,236,221,44,222,200,34}",
+				
+				
 //				"[.#...] (0) (0,1,3) (4) (1,2,3,4) (0,2) (0,1,3,4) (0,3,4) {36,12,15,28,32}:44",
 //				"[#.....] (0,1) (0,3,5) (1,4) (1) (0,2) (1,2,3,4,5) (0,5) (2,3) {135,165,17,18,27,26}:174",
+//				"[..#.#.#..#] (1,3,4,5,6,7,8,9) (0,2,3,4,7) (0,1,2,3,7,8,9) (0,1,2,3,4,9) (1,2,3,4,6,7,8) (0,1,2,3,5,6,7,8,9) (2,3,7) (1,2,5) (0,1,2,3,4,5,6,7,8) (1,4,5,8,9) (0,1,2,3,5,6,8,9) (0,1,3,7,8) (0,2,4,6,8,9) {87,134,107,105,80,83,69,86,116,84}:136",
+//				"[..#.###.#.] (0,3,4,5) (1,4,6) (2,9) (0,4) (2,4,7,8) (0,2,3,4,5,6,7,8,9) (1,6) (1,2,5,6,7) (0,4,7,8) (0,1,2,3,5,8,9) (0,3,4,5,6,7,8,9) (4,6,9) {56,51,67,27,82,44,70,56,49,58}:132",
+//
+//				"[.##...#.] (3,5,7) (0,1,3,4,6) (0,7) (1,2,3,5,6,7) (0,1,3,4,6,7) (0,2) (1,5) (0,2,3,5,6) (4,6) {61,49,44,72,45,59,75,41}:119",
+//				"[...###] (1,3,4) (1,2) (4) (1,3,4,5) (0,1,2,5) (2,3,4) (0,1,2,3) (1,2,5) {31,60,59,57,54,26}:88",
 //				"[#.#...] (1,2,3,4) (1,5) (0,1,3,4) (1,2) (0,1,4) (2,3,5) {1,34,30,15,13,9}:37",
-//				"[.##.] (0,1) (0,2) (1,2,3) (1) (0,3) {45,42,28,29}:87",
-//				"[..#.#.#..#] (1,3,4,5,6,7,8,9) (0,2,3,4,7) (0,1,2,3,7,8,9) (0,1,2,3,4,9) (1,2,3,4,6,7,8) (0,1,2,3,5,6,7,8,9) (2,3,7) (1,2,5) (0,1,2,3,4,5,6,7,8) (1,4,5,8,9) (0,1,2,3,5,6,8,9) (0,1,3,7,8) (0,2,4,6,8,9) {87,134,107,105,80,83,69,86,116,84}:157",
+//				"[.##.] (0,1) (0,2) (1,2,3) (1) (0,3) {45,42,28,29}:63",
 //				"[.##..####] (0,1,2,3,4,5,8) (3,5) (1,2,5,6,7,8) (0,2,3,6,8) (4,8) (0,1,2,3,4,5,6,7) (4,5,6,7) (3,7) (1,3,5,6) {55,63,63,87,57,94,82,49,45}:115",
 //				"[.####.] (1,2,3,4) (1,4,5) (2) (0,1,4,5) {13,28,20,2,28,26}:46",
 //				"[..###..] (0,3,4,5,6) (0,5) (2,4,5,6) (1,5) (0,1,2,4,6) (2,3,4) {38,29,23,32,41,49,27}:72",
-//				"[..#.###.#.] (0,3,4,5) (1,4,6) (2,9) (0,4) (2,4,7,8) (0,2,3,4,5,6,7,8,9) (1,6) (1,2,5,6,7) (0,4,7,8) (0,1,2,3,5,8,9) (0,3,4,5,6,7,8,9) (4,6,9) {56,51,67,27,82,44,70,56,49,58}:132",
 //
 //				"[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}:10",
 //				"[...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}:12",
 //				"[.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}:11",
+				
+				"[#.#..##...] (1,2,4,6,7) (1,3,4) (1,2,5,6,7,8,9) (2,3,8,9) (0,1,3,7,8,9) (0,2,4,6,7,8,9) (0,1,9) (0,1,2,3,4,5,6,7,9) (2,4,5,7,8) (0,7) (5,7) (3,7,9) {48,64,66,40,47,47,51,92,42,82}:114",
 
 	});
 
-	public static final String INPUT_FILE = "C:/test/AoCPuzzle10Input.txt";
+//	public static final String INPUT_FILE = "C:/test/AoCPuzzle10Input.txt";
 
+	public static final String INPUT_FILE = "C:/test/AoCPuzzle10Output.txt";
 	public static class RegisterPartitionSummary {
 		int name;
 		int n;
@@ -164,10 +175,6 @@ public class Puzzle10MachineStarting {
 		}
 
 		public List<MachineData> getJoltageButtonChoices() {
-			if (availableJoltageButtons.size() < 10) {
-				return this.buttonPermutations();
-			}
-
 			if (availableJoltageButtons.size() <= requiredJoltages.length) {
 				List<JoltageButton> newButtons = new ArrayList<>(availableJoltageButtons);
 				Collections.reverse(newButtons);
@@ -189,14 +196,6 @@ public class Puzzle10MachineStarting {
 				MachineData newData = new MachineData(this.requiredState, this.availableInitializationButtons, newButtons,
 						requiredJoltages, originalString);
 				retVal.add(newData);
-
-				newButtons = new ArrayList<>(possibleButtons);
-				Collections.reverse(newButtons);
-				newButtons.addAll(leftoverButtons);
-				newData = new MachineData(this.requiredState, this.availableInitializationButtons, newButtons,
-						requiredJoltages, originalString);
-				retVal.add(newData);
-
 			}
 			return retVal;
 		}
@@ -628,10 +627,10 @@ public class Puzzle10MachineStarting {
 
 	private static int setJoltageOnMachine(MachineData machine) {
 		System.out.println("Machine: " + machine);
-//		machine.printAnalysis();
+		machine.printAnalysis();
 
-//		List<MachineData> combosToExamine = machine.getJoltageButtonChoices();
-		List<MachineData> combosToExamine = List.of(machine);
+		List<MachineData> combosToExamine = machine.getJoltageButtonChoices();
+//		List<MachineData> combosToExamine = List.of(machine);
 		AugmentedMatrix minimalSolution = null;
 		for (MachineData combo : combosToExamine) {
 			AugmentedMatrix rref = combo.getDescriptionMatrix().toReducedRowEchelonForm2();
@@ -645,7 +644,7 @@ public class Puzzle10MachineStarting {
 			}
 		}
 //		if(minimalSolution != null) {
-//		System.out.printf("Minimal Solution: %n%s%n", minimalSolution);
+		System.out.printf("Minimal Solution: %n%s%n", minimalSolution);
 //		}
 		return minimalSolution == null ? 0 : totalSums(minimalSolution).intValue();
 	}
@@ -668,24 +667,46 @@ public class Puzzle10MachineStarting {
 		return m2;
 	}
 
+	//Set freevars with netagive impact to 0
+	//Set freevars with positive impact according to highest impact
 	private static AugmentedMatrix getMinimalSolution(AugmentedMatrix rref) {
 		AugmentedMatrix nnsaic = rref.toNnsaic();
 		System.out.printf("Non-negative solution and integer coefficients: %n%s%n", nnsaic);
-		AugmentedMatrix minimalSolution = nnsaic;
+		AugmentedMatrix minimalSolution = null;
 
-		AugmentedMatrix.Variable freeVar = getLowestAssumedValueFromFreeVariables(minimalSolution);
-		while (freeVar != null) {
-			RationalNumber assumedValue = getAssumedValue(minimalSolution, freeVar);
-			if (!assumedValue.isInteger() || assumedValue.isNegative()) {
+		List<AugmentedMatrix.Variable> freeVariables = nnsaic.getFreeVariables();
+		if(freeVariables.isEmpty()) {
+			minimalSolution = new AugmentedMatrix(nnsaic);
+			minimalSolution.readSolution();
+		}
+		List<List<AugmentedMatrix.Variable>> permutations = CombinationsCalculator.permutations(freeVariables);
+		
+		for(List<AugmentedMatrix.Variable> permutation : permutations) {
+			AugmentedMatrix permutationSolution = getMinimalSolution(nnsaic, permutation, true);
+			if(permutationSolution != null && isValidSolution(permutationSolution)) {
+			minimalSolution = minimalSolution(minimalSolution, permutationSolution);
+			}
+			permutationSolution = getMinimalSolution(nnsaic, permutation, false);
+			if(permutationSolution != null && isValidSolution(permutationSolution)) {
+			minimalSolution = minimalSolution(minimalSolution, permutationSolution);
+			}
+		}
+		
+		return minimalSolution;
+	}
+
+	private static AugmentedMatrix getMinimalSolution(AugmentedMatrix minimalSolution, List<AugmentedMatrix.Variable> freeVars, boolean onlyPositiveImpactRows) {
+		for(AugmentedMatrix.Variable var : freeVars) {
+			RationalNumber assumedValue = getAssumedValue(minimalSolution, var, onlyPositiveImpactRows);
+			if (assumedValue == null || !assumedValue.isInteger() || assumedValue.isNegative()) {
 				return null;
 			}
-			System.out.printf("Assuming variable %s has a value of %s%n", freeVar.getName(), assumedValue);
-			minimalSolution = minimalSolution.assumeValue(freeVar, assumedValue);
-			System.out.printf("Solution is now: %n%s%n", minimalSolution);
+//			System.out.printf("Assuming variable %s has a value of %s%n", var.getName(), assumedValue);
+			minimalSolution = minimalSolution.assumeValue(var, assumedValue);
+//			System.out.printf("Solution is now: %n%s%n", minimalSolution);
 			if (!minimalSolution.hasSolution()) {
 				return null;
 			}
-			freeVar = getLowestAssumedValueFromFreeVariables(minimalSolution);
 		}
 
 		if (minimalSolution != null) {
@@ -695,25 +716,7 @@ public class Puzzle10MachineStarting {
 		return minimalSolution;
 	}
 
-	private static AugmentedMatrix.Variable getLowestAssumedValueFromFreeVariables(final AugmentedMatrix m) {
-		List<AugmentedMatrix.Variable> freeVars = m.getFreeVariables();
-		if (freeVars == null || freeVars.isEmpty()) {
-			return null;
-		}
-		freeVars.sort(Comparator.comparing(cv -> getNonNullAssumedValue(m, cv)));
-		return freeVars.get(0);
-	}
-
-	private static RationalNumber getNonNullAssumedValue(AugmentedMatrix minimalSolution,
-			AugmentedMatrix.Variable freeVar) {
-		RationalNumber retVal = getAssumedValue(minimalSolution, freeVar);
-		if (retVal == null) {
-			retVal = RationalNumber.of(Integer.MAX_VALUE);
-		}
-		return retVal;
-	}
-
-	private static RationalNumber getAssumedValue(AugmentedMatrix minimalSolution, AugmentedMatrix.Variable freeVar) {
+	private static RationalNumber getAssumedValue(AugmentedMatrix minimalSolution, AugmentedMatrix.Variable freeVar, boolean onlyPositiveImpactRows) {
 		RationalNumber assumedValue = RationalNumber.of(0);
 
 		AugmentedMatrix.Row solution = findSolutionRowFor(minimalSolution, freeVar);
@@ -721,18 +724,29 @@ public class Puzzle10MachineStarting {
 			assumedValue = solution.getSum()
 					.divideBy(solution.getEntries().get(freeVar.getColumnIndex()).getValue());
 		} else {
+			List<AugmentedMatrix.Variable> freeVars = minimalSolution.getFreeVariables();
 			RationalNumber columnSum = minimalSolution.sumColumnVector(freeVar.getColumnIndex());
+			RationalNumber columnImpact = calculateColumnImpact(minimalSolution, freeVar, freeVars);
 			
-			RationalNumber otherColumnsSums = RationalNumber.of(0);
-			for(AugmentedMatrix.Variable var : minimalSolution.getVariables()) {
-				if(!var.equals(freeVar)) {
-					otherColumnsSums = otherColumnsSums.add(minimalSolution.sumColumnVector(var.getColumnIndex()));
-				}
-			}			
+//			RationalNumber otherColumnsSums = RationalNumber.of(0);
+//			for(AugmentedMatrix.Variable var : minimalSolution.getVariables()) {
+//				if(!var.equals(freeVar)) {
+//					otherColumnsSums = otherColumnsSums.add(minimalSolution.sumColumnVector(var.getColumnIndex()));
+//				}
+//			}			
 			
 //			if (columnSum.isPositive()) {
-			if(columnSum.greaterThan(otherColumnsSums)) {
-				AugmentedMatrix.Row targetRow = findMinimalRowSolution(minimalSolution, freeVar);
+			boolean searchForward = !columnImpact.isNegative();
+			if(columnSum.isPositive() && !columnImpact.isNegative()) {
+//				AugmentedMatrix.Row targetRow = findMaximalValueWithoutOvershooting(minimalSolution, freeVar);
+				AugmentedMatrix.Row targetRow = findMinimalRowSolution(minimalSolution, freeVar, onlyPositiveImpactRows);
+				
+				if(targetRow == null) {
+					return null;
+				}
+				
+				RationalNumber coefficientsSum = rowCoefficientSum(targetRow, List.of(freeVar));
+				searchForward = coefficientsSum.isNegative();
 
 				AugmentedMatrix.Entry entry = targetRow.getEntries().get(freeVar.getColumnIndex());
 				RationalNumber q = targetRow.getSum().divideBy(entry.getValue());
@@ -759,21 +773,28 @@ public class Puzzle10MachineStarting {
 					assumedValue = solutions.get(foundIndex);
 				}
 			}
+			
+			assumedValue = adjustedMinimumSolution(assumedValue, freeVar, minimalSolution, searchForward);
 		}
-		
-		assumedValue = adjustedMinimumSolution(assumedValue, freeVar, minimalSolution);
 		
 		return assumedValue;
 	}
 
 	private static RationalNumber adjustedMinimumSolution(RationalNumber minimumSolution,
-			AugmentedMatrix.Variable variable, AugmentedMatrix m) {
+			AugmentedMatrix.Variable variable, AugmentedMatrix m, boolean searchForward) {
+//		System.out.printf("Adjusting Solution %s starting from %s and going %s%n", variable.getName(), minimumSolution, searchForward?"forward":"backward");
 		RationalNumber retVal = minimumSolution;
 		List<AugmentedMatrix.Row> subjectRows = getRowsWithNonOneGCD(m, variable);
 		List<RationalNumber> mods = getMods(subjectRows, variable, retVal);
-		while (!mods.isEmpty() && retVal.lessThan(RationalNumber.of(1000))) {
+		while (!mods.isEmpty() && retVal.lessThan(RationalNumber.of(1000) )&& !retVal.isNegative() && retVal.isInteger()) {
 			RationalNumber maxMod = RationalNumber.max(mods);
-			retVal = retVal.add(maxMod);
+			if(searchForward) {
+				retVal = retVal.add(maxMod);
+//				System.out.printf("Val is now %s%n", retVal);
+				} else {
+//					System.out.printf("Val is now %s%n", retVal);
+					retVal = retVal.subtract(maxMod);				
+			}
 			mods = getMods(subjectRows, variable, retVal);
 		}
 		return retVal;
@@ -799,7 +820,7 @@ public class Puzzle10MachineStarting {
 		RationalNumber subtrahend = row.getEntries().get(variable.getColumnIndex()).getValue().multiply(assumedSolution);
 		RationalNumber sumAfterCancellation = sum.subtract(subtrahend);
 
-		return sumAfterCancellation.mod(gcd);
+		return sumAfterCancellation.abs().mod(gcd.abs());
 	}
 
 	private static List<AugmentedMatrix.Row> getRowsWithNonOneGCD(AugmentedMatrix m, AugmentedMatrix.Variable var) {
@@ -824,6 +845,29 @@ public class Puzzle10MachineStarting {
 		return RationalNumber.gcd(coeffs);
 	}
 
+	private static RationalNumber calculateColumnImpact(AugmentedMatrix m, AugmentedMatrix.Variable var, List<AugmentedMatrix.Variable> exceptions) {
+		RationalNumber impact = RationalNumber.of(0);
+		for(AugmentedMatrix.Row row : m.getRows()) {
+			RationalNumber columnCoefficient = row.getEntries().get(var.getColumnIndex()).getValue();
+			RationalNumber otherCoefficients = rowCoefficientSum(row, exceptions);
+			if(otherCoefficients.isNotZero() && !otherCoefficients.additiveInverse().equals(columnCoefficient)) {
+				impact = impact.add(columnCoefficient.divideBy(otherCoefficients.abs()));
+			}
+		}
+		return impact.subtract(RationalNumber.of(1));
+	}
+	
+	private static RationalNumber rowCoefficientSum(AugmentedMatrix.Row row, List<AugmentedMatrix.Variable> exceptions) {
+		RationalNumber coeffSum = RationalNumber.of(0);
+		for (AugmentedMatrix.Entry e : row.getEntries()) {
+			if (!exceptions.contains(e.getVariable())) {
+				coeffSum = coeffSum.add(e.getValue());
+			}
+		}
+		return coeffSum;
+	}
+
+	
 	private static AugmentedMatrix.Row findSolutionRowFor(AugmentedMatrix m, AugmentedMatrix.Variable v) {
 		for (AugmentedMatrix.Row r : m.getRows()) {
 			boolean solutionRow = true;
@@ -840,15 +884,40 @@ public class Puzzle10MachineStarting {
 
 		return null;
 	}
-
+	
+	
+	private static RationalNumber calculateRowImpact(AugmentedMatrix.Row row, AugmentedMatrix.Variable var) {
+		RationalNumber columnCoefficient = row.getEntries().get(var.getColumnIndex()).getValue();
+		RationalNumber otherCoefficients = rowCoefficientSum(row, List.of(var));
+		RationalNumber impact = RationalNumber.of(0);
+		if(otherCoefficients.isNotZero() && !otherCoefficients.additiveInverse().equals(columnCoefficient)) {
+			impact = impact.add(columnCoefficient.divideBy(otherCoefficients.abs()));
+		}
+		return impact;
+	}
+	
 	private static AugmentedMatrix.Row findMinimalRowSolution(AugmentedMatrix m,
-			AugmentedMatrix.Variable var) {
+			AugmentedMatrix.Variable var, boolean onlyPositiveImpactRows) {
 		List<AugmentedMatrix.Row> rows = m.getRows();
 		AugmentedMatrix.Row bestRow = null;
 		RationalNumber lowestValue = null;
 		RationalNumber minimumRequiredValue = RationalNumber.of(0);
 
+		List<AugmentedMatrix.Row> toProcess = new ArrayList<>();
+		
+		if(onlyPositiveImpactRows) {
 		for (AugmentedMatrix.Row r : rows) {
+			RationalNumber rowImpact = calculateRowImpact(r, var);
+			if(rowImpact.isPositive()) {
+				toProcess.add(r);
+			}
+		}
+	}
+		if(toProcess.isEmpty()) {
+			toProcess = rows;
+		}
+		
+		for (AugmentedMatrix.Row r : toProcess) {
 			AugmentedMatrix.Entry variableEntry = r.getEntries().get(var.getColumnIndex());
 			if (variableEntry.getValue().isNotZero()) {
 
@@ -875,6 +944,17 @@ public class Puzzle10MachineStarting {
 			}
 		}
 		return bestRow;
+	}
+
+	private static boolean canOvershoot(AugmentedMatrix.Row r, AugmentedMatrix.Variable var) {
+		for(AugmentedMatrix.Entry e : r.getEntries()) {
+			if(!e.getVariable().equals(var)) {
+				if(e.getValue().isNegative()) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private static boolean rowRequiresVariableToMeetOrExceedSum(AugmentedMatrix.Row r, AugmentedMatrix.Variable v) {
@@ -1040,7 +1120,10 @@ public class Puzzle10MachineStarting {
 		RationalNumber max = uniqueCoefficients.last();
 		uniqueCoefficients.remove(max);
 
-		RationalNumber min = uniqueCoefficients.last();
+		RationalNumber min = max;
+		if(!uniqueCoefficients.isEmpty()) {
+			min = uniqueCoefficients.last();
+		}
 		RationalNumber[] solutions = minDetanglement(max, min, sum);
 
 		if (solutions == null) {
