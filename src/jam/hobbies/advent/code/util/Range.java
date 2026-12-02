@@ -7,12 +7,16 @@ public final class Range {
 	private long start;
 	private long end;
 
+	public static Range ofLength(long begin, long length) {
+		return new Range(begin, begin + (length-1));
+	}
+	
 	public Range(long begin, long end2) {
 		this.start = begin;
 		this.end = end2;
 	}
 
-	public boolean isFresh(long id) {
+	public boolean isInRange(long id) {
 		return id >= start && id <= end;
 	}
 	

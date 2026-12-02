@@ -67,6 +67,10 @@ public class PartitionCalculator {
 
 		return retVal;
 	}
+	
+	public static List<Partition> partitionWithExactPartCount(int n, int j){
+		return doPartitionWithMaxPartCount(n, j).stream().filter(p -> p.size() == j).map(p->new Partition(p)).toList();
+	}
 
 	private static List<List<Integer>> doPartitionWithMaxPartCount(int n, int j) {
 		if (j == 0) {

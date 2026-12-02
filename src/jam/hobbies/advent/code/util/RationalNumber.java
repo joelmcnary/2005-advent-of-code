@@ -249,6 +249,10 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
 	}
 
 	public RationalNumber mod(RationalNumber that) {
+		if(this.denominator == 1L && that.denominator == 1L) {
+			return RationalNumber.of(this.numerator % that.numerator);
+		}
+
 		RationalNumber q = this.divideBy(that);
 		ProperForm p = q.toProperForm();
 		return RationalNumber.of(p.fraction.numerator);
@@ -332,11 +336,38 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
 		return gcd;
 	}
 
+	public static RationalNumber lcm(List<RationalNumber> qs) {
+		if (qs == null || qs.isEmpty()) {
+			return null;
+		}
+		if (qs.size() == 1) {
+			return qs.get(0);
+		}
+		RationalNumber min = RationalNumber.min(qs.get(0), qs.get(1));
+		RationalNumber max = RationalNumber.max(qs.get(0), qs.get(1));
+		RationalNumber lcm = max.lcmWith(min);
+		
+		for (int index = 2; index < qs.size(); index++) {
+			max = RationalNumber.max(lcm, qs.get(index));
+			min = RationalNumber.min(lcm, qs.get(index));
+			lcm = max.lcmWith(min);
+		}
+
+		return lcm;
+	}
+
+
 	public RationalNumber gcdWith(RationalNumber that) {
 		if (that.isZero()) {
 			return this;
 		}
 		return that.gcdWith(this.mod(that));
+	}
+	
+	public RationalNumber lcmWith(RationalNumber that) {
+		RationalNumber gcd = this.gcdWith(that);
+		RationalNumber lcm = this.multiply(that).divideBy(gcd);
+		return lcm;
 	}
 
 	public static RationalNumber max(List<RationalNumber> qs) {
@@ -348,6 +379,14 @@ public class RationalNumber extends Number implements Comparable<RationalNumber>
 			max = RationalNumber.max(max, qs.get(index));			
 		}
 		return max;
+	}
+
+	public static RationalNumber of(int i, int j) {
+		return new RationalNumber(i, j);
+	}
+	
+	public static RationalNumber of(long i, long j) {
+		return new RationalNumber(i, j);
 	}
 
 }

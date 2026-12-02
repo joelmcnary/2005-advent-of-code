@@ -1,7 +1,7 @@
 /*
  * Created on Jan 7, 2026
  */
-package jam.hobbies.advent.code;
+package jam.hobbies.advent.code.util;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -9,9 +9,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
-import jam.hobbies.advent.code.util.AugmentedMatrix;
-import jam.hobbies.advent.code.util.RationalNumber;
 
 public class AugmentedMatrixTester {
 
