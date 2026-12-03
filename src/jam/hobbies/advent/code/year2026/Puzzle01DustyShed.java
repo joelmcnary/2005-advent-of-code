@@ -15,19 +15,19 @@ public class Puzzle01DustyShed {
 	public static final AOCPuzzleSolver.PuzzleMode MODE = AOCPuzzleSolver.PuzzleMode.SOLUTION;
 
 	public static void main(String argv[]) throws IOException {
-		new TemplateSolver().prepare(MODE).process();
+		new DustyShedSolver().prepare(MODE).process();
 	}
 
-	private static class TemplateData {
+	private static class DustyShedData {
 		Map<Long, Long> idCountMap = new HashMap<>();
 		List<String> input;
 	}
 
-	private static class TemplateSolver extends AOCPuzzleSolver<TemplateData> {
+	private static class DustyShedSolver extends AOCPuzzleSolver<DustyShedData> {
 
 		@Override
-		protected TemplateData parseData(List<String> input) throws IOException {
-			TemplateData data = new TemplateData();
+		protected DustyShedData parseData(List<String> input) throws IOException {
+			DustyShedData data = new DustyShedData();
 			data.input = input;
 			for (String line : input) {
 				Long val = Long.valueOf(line);
@@ -39,7 +39,7 @@ public class Puzzle01DustyShed {
 		}
 
 		@Override
-		protected void processPart1(TemplateData parsedData) {
+		protected void processPart1(DustyShedData parsedData) {
 			List<Map.Entry<Long, Long>> entryList = parsedData.idCountMap.entrySet().stream()
 					.sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
 					.toList();
@@ -56,7 +56,7 @@ public class Puzzle01DustyShed {
 		}
 
 		@Override
-		protected void processPart2(TemplateData parsedData) {
+		protected void processPart2(DustyShedData parsedData) {
 			List<Map.Entry<Long, Long>> entryList = parsedData.idCountMap.entrySet().stream()
 					.sorted(Map.Entry.comparingByValue())
 					.toList();

@@ -14,24 +14,24 @@ public class Puzzle02FulminatingFarmland {
 	public static final AOCPuzzleSolver.PuzzleMode MODE = AOCPuzzleSolver.PuzzleMode.SOLUTION;
 
 	public static void main(String argv[]) throws IOException {
-		new TemplateSolver().prepare(MODE).process();
+		new FulminatingFarmlandSolver().prepare(MODE).process();
 	}
 
-	private static class TemplateData {
+	private static class FulminatingFarmlandData {
 		List<String> input;
 	}
 
-	private static class TemplateSolver extends AOCPuzzleSolver<TemplateData> {
+	private static class FulminatingFarmlandSolver extends AOCPuzzleSolver<FulminatingFarmlandData> {
 
 		@Override
-		protected TemplateData parseData(List<String> input) throws IOException {
-			TemplateData data = new TemplateData();
+		protected FulminatingFarmlandData parseData(List<String> input) throws IOException {
+			FulminatingFarmlandData data = new FulminatingFarmlandData();
 			data.input = input;
 			return data;
 		}
 
 		@Override
-		protected void processPart1(TemplateData parsedData) {
+		protected void processPart1(FulminatingFarmlandData parsedData) {
 			for(String program : parsedData.input) {
 				this.solvePart1ForProgram(program);
 			}
@@ -58,7 +58,7 @@ public class Puzzle02FulminatingFarmland {
 		}
 
 		@Override
-		protected void processPart2(TemplateData parsedData) {
+		protected void processPart2(FulminatingFarmlandData parsedData) {
 			for(String program : parsedData.input) {
 				this.solvePart2ForProgram(program);
 			}
